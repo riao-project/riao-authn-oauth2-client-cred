@@ -26,7 +26,7 @@ describe('OAuth2 issuer and audience', () => {
 		db.getQueryRepository.and.returnValue(repo);
 		repo.findOne.and.resolveTo({
 			id: 'credential', client_id: 'client', principal_id: 'user',
-			client_secret_hash: 'hash', deactivate_timestamp: null,
+			client_secret_hash: 'hash', deactivated_at: null,
 		});
 		repo.update.and.resolveTo();
 		hash = new Hash();
@@ -34,7 +34,7 @@ describe('OAuth2 issuer and audience', () => {
 		auth = create({ jwtIssuer: 'issuer', jwtAudience: 'api' });
 		spyOn(auth, 'findActivePrincipal').and.resolveTo({
 			id: 'user', login: 'user', name: 'User', type: 'service',
-			create_timestamp: new Date(),
+			created_at: new Date(),
 		});
 	});
 
@@ -66,7 +66,7 @@ describe('OAuth2 issuer and audience', () => {
 		const unconfigured = create();
 		spyOn(unconfigured, 'findActivePrincipal').and.resolveTo({
 			id: 'user', login: 'user', name: 'User', type: 'service',
-			create_timestamp: new Date(),
+			created_at: new Date(),
 		});
 		const response = await unconfigured.exchangeCredentials(
 			'client', 'secret'

@@ -42,12 +42,12 @@ export class CreateClientCredentialsTable extends Migration {
 				},
 				CreateTimestampColumn,
 				{
-					name: 'deactivate_timestamp',
+					name: 'deactivated_at',
 					type: ColumnType.TIMESTAMP,
 					required: false,
 				},
 				{
-					name: 'last_exchange_timestamp',
+					name: 'last_exchanged_at',
 					type: ColumnType.TIMESTAMP,
 					required: false,
 				},

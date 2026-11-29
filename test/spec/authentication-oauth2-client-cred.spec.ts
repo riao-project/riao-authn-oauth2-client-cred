@@ -93,7 +93,7 @@ describe('Authentication - OAuth2 Client Credentials', () => {
 						credential.client_secret_hash
 					)
 				).toEqual(true);
-				expect(credential.deactivate_timestamp).toBeNull();
+				expect(credential.deactivated_at).toBeNull();
 			}
 		});
 
@@ -527,7 +527,7 @@ describe('Authentication - OAuth2 Client Credentials', () => {
 			expect(refreshedCredential?.locked_until).toBeNull();
 		});
 
-		it('should update last_exchange_timestamp on successful exchange', async () => {
+		it('should update last_exchanged_at on successful exchange', async () => {
 			const principalId = await createPrincipal(
 				'track_timestamp_test',
 				'Track Timestamp Test'
@@ -542,7 +542,7 @@ describe('Authentication - OAuth2 Client Credentials', () => {
 			let credential = await credentialsRepo.findOne({
 				where: { client_id: 'track-timestamp-client' },
 			});
-			expect(credential?.last_exchange_timestamp).toBeNull();
+			expect(credential?.last_exchanged_at).toBeNull();
 
 			// Perform exchange
 			const beforeTime = new Date();
@@ -556,13 +556,13 @@ describe('Authentication - OAuth2 Client Credentials', () => {
 				where: { client_id: 'track-timestamp-client' },
 			});
 
-			expect(credential?.last_exchange_timestamp).toBeDefined();
-			if (credential?.last_exchange_timestamp) {
+			expect(credential?.last_exchanged_at).toBeDefined();
+			if (credential?.last_exchanged_at) {
 				expect(
-					credential.last_exchange_timestamp.getTime()
+					credential.last_exchanged_at.getTime()
 				).toBeGreaterThanOrEqual(beforeTime.getTime());
 				expect(
-					credential.last_exchange_timestamp.getTime()
+					credential.last_exchanged_at.getTime()
 				).toBeLessThanOrEqual(afterTime.getTime());
 			}
 		});
@@ -830,7 +830,7 @@ describe('Authentication - OAuth2 Client Credentials', () => {
 			);
 
 			await repo.update({
-				set: { deactivate_timestamp: new Date() },
+				set: { deactivated_at: new Date() },
 				where: { id: principalId },
 			});
 
@@ -906,7 +906,7 @@ describe('Authentication - OAuth2 Client Credentials', () => {
 				where: { id: credential.id as string },
 			});
 
-			expect(revokedCredential?.deactivate_timestamp).toEqual(
+			expect(revokedCredential?.deactivated_at).toEqual(
 				jasmine.any(Date)
 			);
 		});

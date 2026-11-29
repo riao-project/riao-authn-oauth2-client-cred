@@ -10,9 +10,9 @@ export interface ClientCredential {
 	client_id: string;
 	client_secret_hash: string;
 	description?: string | null;
-	create_timestamp: Date;
-	deactivate_timestamp?: Date | null;
-	last_exchange_timestamp?: Date | null;
+	created_at: Date;
+	deactivated_at?: Date | null;
+	last_exchanged_at?: Date | null;
 	failed_exchange_count: number;
 	locked_until?: Date | null;
 }

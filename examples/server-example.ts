@@ -282,7 +282,7 @@ async function main(): Promise<void> {
 		for (const cred of credentialsForMonitoring) {
 			console.log(`\n  Credential: ${cred.client_id}`);
 			console.log(
-				`    Last used: ${cred.last_exchange_timestamp ? cred.last_exchange_timestamp.toISOString() : 'Never'}`
+				`    Last used: ${cred.last_exchanged_at ? cred.last_exchanged_at.toISOString() : 'Never'}`
 			);
 			console.log(
 				`    Failed attempts: ${cred.failed_exchange_count || 0}`

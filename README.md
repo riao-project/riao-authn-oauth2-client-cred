@@ -191,7 +191,7 @@ Exchange client credentials for a JWT access token.
 **Returns:** Object with `access_token`, `token_type: 'Bearer'`, and `expires_in` (seconds)
 
 **Tracking:**
-- Updates `last_exchange_timestamp` on successful exchange
+- Updates `last_exchanged_at` on successful exchange
 - Increments `failed_exchange_count` on failed attempts
 - Resets `failed_exchange_count` to 0 on successful exchange
 
@@ -274,7 +274,7 @@ Credentials automatically track exchange activity for security monitoring:
 
 ### Fields
 
-- **`last_exchange_timestamp`** - When the credential was last used successfully
+- **`last_exchanged_at`** - When the credential was last used successfully
 - **`failed_exchange_count`** - Number of failed authentication attempts since last success
 
 ### Example: Detect Compromised Credentials
@@ -291,8 +291,8 @@ for (const cred of credentials) {
   }
 
   // Alert if not used recently
-  if (cred.last_exchange_timestamp) {
-    const daysSinceUse = (Date.now() - cred.last_exchange_timestamp.getTime()) / (1000 * 60 * 60 * 24);
+  if (cred.last_exchanged_at) {
+    const daysSinceUse = (Date.now() - cred.last_exchanged_at.getTime()) / (1000 * 60 * 60 * 24);
     if (daysSinceUse > 30) {
       console.info(`Credential ${cred.client_id} unused for ${Math.floor(daysSinceUse)} days`);
     }
