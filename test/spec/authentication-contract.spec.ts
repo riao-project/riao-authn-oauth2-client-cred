@@ -37,12 +37,12 @@ describe('OAuth2 authentication contract', () => {
 		});
 		principal = {
 			id: 'user', login: 'user', name: 'User', type: 'service',
-			create_timestamp: new Date(),
+			created_at: new Date(),
 		};
 		spyOn(auth, 'findActivePrincipal').and.resolveTo(principal);
 		repo.findOne.and.resolveTo({
 			id: 'credential', client_id: 'client', principal_id: principal.id,
-			client_secret_hash: 'hash', deactivate_timestamp: null,
+			client_secret_hash: 'hash', deactivated_at: null,
 		});
 		repo.update.and.resolveTo();
 		jwt = new Jwt({ secret, algorithm: 'HS256' });

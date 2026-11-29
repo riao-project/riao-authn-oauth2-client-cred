@@ -213,7 +213,7 @@ export abstract class OAuth2ClientCredentialsAuthentication<
 				client_id: clientId,
 				client_secret_hash: secretHash,
 				description: description ?? null,
-				create_timestamp: new Date(),
+				created_at: new Date(),
 				failed_exchange_count: 0,
 				locked_until: null,
 			},
@@ -267,7 +267,7 @@ export abstract class OAuth2ClientCredentialsAuthentication<
 			throw new AuthenticationRejectedError('Invalid credentials');
 		}
 
-		if (credential.deactivate_timestamp !== null) {
+		if (credential.deactivated_at !== null) {
 			await this.recordAuthenticationFailure(attempt);
 			throw new AuthenticationRejectedError(
 				'Credential has been revoked'
@@ -334,7 +334,7 @@ export abstract class OAuth2ClientCredentialsAuthentication<
 		// Update last exchange timestamp and reset failed attempts on success
 		await this.credentialsRepo.update({
 			set: {
-				last_exchange_timestamp: new Date(),
+				last_exchanged_at: new Date(),
 				failed_exchange_count: 0,
 				locked_until: null,
 			},
@@ -426,7 +426,7 @@ export abstract class OAuth2ClientCredentialsAuthentication<
 			where: {
 				client_id: payload.client_id,
 				principal_id: payload.principal_id,
-				deactivate_timestamp: null,
+				deactivated_at: null,
 			},
 		});
 
@@ -454,7 +454,7 @@ export abstract class OAuth2ClientCredentialsAuthentication<
 		credentialId: DatabaseRecordId
 	): Promise<void> {
 		await this.credentialsRepo.update({
-			set: { deactivate_timestamp: new Date() },
+			set: { deactivated_at: new Date() },
 			where: {
 				id: credentialId as string,
 			},
@@ -469,10 +469,10 @@ export abstract class OAuth2ClientCredentialsAuthentication<
 		principalId: DatabaseRecordId
 	): Promise<void> {
 		await this.credentialsRepo.update({
-			set: { deactivate_timestamp: new Date() },
+			set: { deactivated_at: new Date() },
 			where: {
 				principal_id: principalId as string,
-				deactivate_timestamp: null,
+				deactivated_at: null,
 			},
 		});
 	}
@@ -488,7 +488,7 @@ export abstract class OAuth2ClientCredentialsAuthentication<
 		const credentials = await this.credentialsRepo.find({
 			where: {
 				principal_id: principalId as string,
-				deactivate_timestamp: null,
+				deactivated_at: null,
 			},
 		});
 
