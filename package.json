@@ -1,6 +1,6 @@
 {
 	"name": "@riao/authn-oauth2-client-cred",
-	"version": "2.0.0",
+	"version": "3.0.0",
 	"description": "@riao/authn-oauth2-client-cred",
 	"private": "true",
 	"typescript-template": {
